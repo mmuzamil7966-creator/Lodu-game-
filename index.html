@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludu Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            color: #FFD700;
+        }
+        
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .game-area {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .ad-area {
+            flex: 0 0 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .ad-unit {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .ad-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #FFD700;
+        }
+        
+        .ad-content {
+            background: rgba(255, 255, 255, 0.2);
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .board {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #1E40AF;
+            border-radius: 15px;
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            padding: 10px;
+            gap: 5px;
+        }
+        
+        .home {
+            background: #3B82F6;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .home-red {
+            background: #FF5252;
+        }
+        
+        .home-green {
+            background: #4CAF50;
+        }
+        
+        .home-yellow {
+            background: #FFD700;
+        }
+        
+        .center {
+            grid-column: 2;
+            grid-row: 2;
+            background: #1E3A8A;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .path {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+        }
+        
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .dice {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1E40AF;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .dice:hover {
+            transform: scale(1.05);
+        }
+        
+        .player-info {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        
+        .player {
+            padding: 10px 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            text-align: center;
+            min-width: 100px;
+        }
+        
+        .active {
+            background: rgba(255, 215, 0, 0.3);
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        button {
+            background: #FFD700;
+            color: #1E40AF;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            background: #FFC400;
+            transform: translateY(-2px);
+        }
+        
+        .instructions {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+            max-width: 600px;
+        }
+        
+        .instructions h3 {
+            margin-bottom: 10px;
+            color: #FFD700;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .ad-area {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .ad-unit {
+                flex: 1;
+                min-width: 150px;
+                min-height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ludu Game</h1>
+        <p>Classic Board Game - Roll the dice and move your tokens!</p>
+    </header>
+    
+    <div class="container">
+        <div class="game-area">
+            <div class="player-info">
+                <div class="player active" id="player-red">
+                    <h3>Player 1</h3>
+                    <p>Red</p>
+                </div>
+                <div class="player" id="player-green">
+                    <h3>Player 2</h3>
+                    <p>Green</p>
+                </div>
+                <div class="player" id="player-yellow">
+                    <h3>Player 3</h3>
+                    <p>Yellow</p>
+                </div>
+                <div class="player" id="player-blue">
+                    <h3>Player 4</h3>
+                    <p>Blue</p>
+                </div>
+            </div>
+            
+            <div class="board">
+                <div class="home home-red">Red Home</div>
+                <div class="path"></div>
+                <div class="home home-green">Green Home</div>
+                
+                <div class="path"></div>
+                <div class="center">LUDU</div>
+                <div class="path"></div>
+                
+                <div class="home home-yellow">Yellow Home</div>
+                <div class="path"></div>
+                <div class="home">Blue Home</div>
+            </div>
+            
+            <div class="controls">
+                <div class="dice" id="dice">6</div>
+                <button id="roll-button">Roll Dice</button>
+            </div>
+        </div>
+        
+        <div class="ad-area">
+            <div class="ad-unit">
+                <div class="ad-title">Advertisement</div>
+                <div class="ad-content">Ad Space #1<br>300x250</div>
+            </div>
+            
+            <div class="ad-unit">
+                <div class="ad-title">Special Offer</div>
+                <div class="ad-content">Ad Space #2<br>300x600</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="instructions">
+        <h3>How to Play:</h3>
+        <ul>
+            <li>Click on the dice to roll</li>
+            <li>Move your token according to the dice value</li>
+            <li>If you roll a 6, you get an extra turn</li>
+            <li>Land on an opponent's token to send it back to their home</li>
+            <li>First player to get all tokens to the center wins!</li>
+        </ul>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dice = document.getElementById('dice');
+            const rollButton = document.getElementById('roll-button');
+            const players = document.querySelectorAll('.player');
+            let currentPlayer = 0;
+            
+            // Dice roll function
+            function rollDice() {
+                return Math.floor(Math.random() * 6) + 1;
+            }
+            
+            // Update player turn
+            function updatePlayerTurn() {
+                players.forEach((player, index) => {
+                    if (index === currentPlayer) {
+                        player.classList.add('active');
+                    } else {
+                        player.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Roll button event
+            rollButton.addEventListener('click', function() {
+                const value = rollDice();
+                dice.textContent = value;
+                
+                // Animate dice
+                dice.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    dice.style.transform = 'scale(1)';
+                }, 300);
+                
+                // Change player
+                currentPlayer = (currentPlayer + 1) % 4;
+                updatePlayerTurn();
+            });
+            
+            // Initialize game
+            updatePlayerTurn();
+            
+            // Simulate ad content change
+            setInterval(() => {
+                const adContents = document.querySelectorAll('.ad-content');
+                adContents.forEach(ad => {
+                    ad.innerHTML = `Special Offer<br>${Math.floor(Math.random() * 50) + 1}% OFF!`;
+                });
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
